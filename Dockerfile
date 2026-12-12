@@ -8,7 +8,7 @@
 # Sicherheitsaktualisierungen mehr von allein. Dependabot hält den Digest
 # nach (siehe .github/dependabot.yml, Ökosystem "docker") – bleiben diese
 # Aktualisierungen liegen, ist ein Pin schlechter als das bewegliche Tag.
-FROM node:26.13.0-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS build
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci
@@ -16,7 +16,7 @@ COPY . .
 RUN npm run build
 
 # ---- Runtime ----
-FROM node:26.13.0-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 LABEL org.opencontainers.image.title="filahub" \
       org.opencontainers.image.description="Inventory for 3D-printing filament with weigh-in based remaining quantity" \
       org.opencontainers.image.source="https://github.com/GrimbiXcode/filahub" \
